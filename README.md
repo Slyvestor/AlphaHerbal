@@ -1,6 +1,6 @@
-# Alpha Herbal
+# Herbal Alive
 
-Responsive React, TypeScript and Vite website for Alpha Herbal. Orders and product enquiries are directed to WhatsApp; there is no checkout or payment gateway.
+Responsive React, TypeScript and Vite website for Herbal Alive. Orders and product enquiries are directed to WhatsApp; there is no checkout or payment gateway.
 
 ## Local development
 
@@ -24,34 +24,6 @@ The reference catalogue migration inserts five products and six ingredients as *
 
 ## WhatsApp
 
-Set `VITE_WHATSAPP_NUMBER` to the dedicated WhatsApp Business number in international digits only, without `+`, spaces or punctuation (for example `27…`). The current client number is not yet confirmed. Without this value, links use an email fallback that clearly says the number is not configured; set the correct number before launch. WhatsApp opens a prepared message; the customer must send it, and Alpha Herbal confirms availability, delivery and payment directly.
+The supplied WhatsApp Business number is 076 614 5454. The default is configured as `27766145454`; `VITE_WHATSAPP_NUMBER` can override it using international digits only, without `+`, spaces or punctuation. WhatsApp opens a prepared message; the customer must send it, and Herbal Alive confirms availability, delivery and payment directly.
 
-## Admin
-
-Visit `/admin`. Sign-in uses Supabase Auth. Database policies grant content and submission access only to users whose `profiles.role` is `admin`. Create accounts through Supabase Auth and promote them through a trusted database session. Public application and contact submissions are insert-only; they are private to administrators. Never use a shared frontend password or service-role key in the browser.
-
-The dashboard supports authentication, overview counts, product creation and image upload, application/enquiry review and status updates, ingredient/condition creation, publish/unpublish and delete controls, and website setting edits. Product field editing, category CRUD, ingredient-product association editing, and making database settings dynamically drive all public contact fields remain incomplete.
-
-## Build and deployment
-
-- `npm run build` creates a production build in `dist/`.
-- `npm run lint` runs ESLint.
-- Deploy `dist/` to Vercel or another static host with SPA rewrite fallback to `/index.html`.
-- Set the same `VITE_*` variables in the hosting environment and redeploy after changes.
-- Connect the chosen domain and verify HTTPS, canonical URLs, sitemap, `robots.txt`, metadata, and mobile layouts after DNS propagation.
-- The included sitemap uses the historic Alpha Herbal domain and must be updated if a replacement domain is chosen.
-
-## Client content and asset checklist
-
-- Confirm current product lineup (five products listed; pet products deliberately excluded), approved descriptions/claims, ingredients, usage directions, sizes, prices, availability and related products.
-- Confirm permission to reuse the downloaded logo, product photos and botanical ingredient photos; supply higher-resolution originals if available.
-- Provide the WhatsApp Business number, monitored business email, physical address if public, business hours and social accounts.
-- Confirm the agent programme process, bulk minimums, benefits, commission/resale terms, application follow-up and current promotional downloads. Historic 50% voucher is not advertised as current.
-- Provide approved privacy notice, terms, data-retention policy, POPIA contact, governing law, and consent language; current legal pages are drafts.
-- Confirm public conditions-guide scope and authoritative citations, and review all medical disclaimers.
-- Confirm administrator names and access process. Set up backups, retention, monitoring and a real spam/rate-limit service before high-volume use.
-
-## Maintenance
-
-Back up the Supabase database regularly, keep migrations in source control, rotate credentials when access changes, and test RLS after policy edits. Review product content and prices whenever labels or stock change. Monitor submissions and remove personal information according to the business-approved retention policy.
 

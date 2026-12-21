@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Sitemap: https://www.alphaherbal.co.za/sitemap.xml
+Sitemap: https://www.Herbal Alive.co.za/sitemap.xml

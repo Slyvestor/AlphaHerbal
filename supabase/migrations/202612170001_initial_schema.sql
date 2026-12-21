@@ -1,4 +1,4 @@
--- Alpha Herbal initial schema. Apply with Supabase CLI or SQL editor.
+-- Herbal Alive initial schema. Apply with Supabase CLI or SQL editor.
 create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (
