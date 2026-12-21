@@ -6,7 +6,7 @@ import { whatsappUrl } from '../lib/catalog'
 const nav = [
   ['About', '/about'], ['Shop', '/shop'], ['Ingredients', '/ingredients'], ['Conditions', '/conditions'], ['Become an Agent', '/agents'], ['Contact', '/contact'],
 ]
-export const LOGO_SRC = '/assets/logo.png?v=20261217-3'
+export const LOGO_SRC = `${import.meta.env.BASE_URL}assets/logo.png?v=20261217-3`
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -64,6 +64,6 @@ export function PageMeta({ title, description }: {title: string; description: st
     meta.setAttribute('content', content)
   }
   const canonical = document.querySelector('link[rel="canonical"]')
-  canonical?.setAttribute('href', `${window.location.origin}${window.location.pathname}`)
+  canonical?.setAttribute('href', `${window.location.origin}${import.meta.env.BASE_URL}${window.location.pathname.replace(/^\//, '')}`)
   return null
 }

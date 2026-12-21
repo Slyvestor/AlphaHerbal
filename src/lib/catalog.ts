@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 
+export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, '')
+
 export type Product = {
   slug: string
   name: string
@@ -16,11 +18,11 @@ export type Product = {
 
 // Current public reference catalogue; confirm prices, sizes and label copy before launch.
 export const products: Product[] = [
-  { slug: 'herbal-tonic', name: 'Herbal Alive Tonic', category: 'Wellness', size: '250 mL', price: 250, image: '/assets/tonic-botanical.webp', featured: true, description: 'A daily botanical tonic formulated with botanical oils and extracts. See the current label for approved use and full formula.', ingredients: ['Chrysanthemum oil', 'Geranium oil', 'Peppermint oil', 'Neem oil', 'Oregano oil', 'Lemongrass oil', 'Citronella oil', 'Cedarwood oil', 'Cinnamon oil', 'Clove oil', 'Garlic extract', 'Processed kelp', 'Coconut oil'] },
-  { slug: 'skin-relief-spray', name: 'Herbal Alive Skin Relief Spray', category: 'Skin care', size: '150 mL', price: 180, image: '/assets/skin-spray-botanical.webp', featured: true, description: 'A fine botanical mist for irritated and sensitive skin. The spray offers a cooling sensation and reaches tender areas without rubbing.', ingredients: ['Coconut oil', 'Cedarwood oil', 'Chrysanthemum oil', 'Cinnamon oil', 'Geranium oil', 'Corn oil', 'Neem oil', 'Garlic extracts'] },
-  { slug: 'skin-relief-cream', name: 'Herbal Alive Skin Relief Cream', category: 'Skin care', size: '100 g', price: 250, image: '/assets/skin-cream-botanical.webp', description: 'A rich botanical moisturising cream for everyday skin care. Confirm approved label copy and use instructions before publication.', ingredients: ['Coconut oil', 'Cedarwood oil', 'Chrysanthemum oil', 'Cinnamon oil', 'Geranium oil', 'Corn oil', 'Neem oil', 'Garlic extracts'] },
-  { slug: 'pain-relief-spray', name: 'Herbal Alive Pain Relief Spray', category: 'Muscle & joint care', size: '150 mL', price: 180, image: '/assets/pain-spray-botanical.webp', featured: true, description: 'A topical botanical spray with menthol and camphor. See the current product label for approved use and directions.', ingredients: ['Chrysanthemum oil', 'Geranium oil', 'Peppermint oil', 'Neem oil', 'Oregano oil', 'Lemongrass oil', 'Citronella oil', 'Cedarwood oil', 'Cinnamon oil', 'Clove oil', 'Garlic extract', 'Processed kelp', 'Coconut oil', 'Menthol', 'Camphor'] },
-  { slug: 'pain-relief-rub', name: 'Herbal Alive Pain Relief Rub', category: 'Muscle & joint care', size: '100 g', price: 280, image: '/assets/pain-rub-botanical.webp', description: 'A topical rub blending botanical oils with menthol and camphor for massage over tired muscles and stiff joints.', ingredients: ['Chrysanthemum oil', 'Geranium oil', 'Peppermint oil', 'Neem oil', 'Oregano oil', 'Lemongrass oil', 'Citronella oil', 'Cedarwood oil', 'Cinnamon oil', 'Clove oil', 'Garlic extract', 'Processed kelp', 'Coconut oil', 'Menthol', 'Camphor'] },
+  { slug: 'herbal-tonic', name: 'Herbal Alive Tonic', category: 'Wellness', size: '250 mL', price: 250, image: asset('/assets/tonic-botanical.webp'), featured: true, description: 'A daily botanical tonic formulated with botanical oils and extracts. See the current label for approved use and full formula.', ingredients: ['Chrysanthemum oil', 'Geranium oil', 'Peppermint oil', 'Neem oil', 'Oregano oil', 'Lemongrass oil', 'Citronella oil', 'Cedarwood oil', 'Cinnamon oil', 'Clove oil', 'Garlic extract', 'Processed kelp', 'Coconut oil'] },
+  { slug: 'skin-relief-spray', name: 'Herbal Alive Skin Relief Spray', category: 'Skin care', size: '150 mL', price: 180, image: asset('/assets/skin-spray-botanical.webp'), featured: true, description: 'A fine botanical mist for irritated and sensitive skin. The spray offers a cooling sensation and reaches tender areas without rubbing.', ingredients: ['Coconut oil', 'Cedarwood oil', 'Chrysanthemum oil', 'Cinnamon oil', 'Geranium oil', 'Corn oil', 'Neem oil', 'Garlic extracts'] },
+  { slug: 'skin-relief-cream', name: 'Herbal Alive Skin Relief Cream', category: 'Skin care', size: '100 g', price: 250, image: asset('/assets/skin-cream-botanical.webp'), description: 'A rich botanical moisturising cream for everyday skin care. Confirm approved label copy and use instructions before publication.', ingredients: ['Coconut oil', 'Cedarwood oil', 'Chrysanthemum oil', 'Cinnamon oil', 'Geranium oil', 'Corn oil', 'Neem oil', 'Garlic extracts'] },
+  { slug: 'pain-relief-spray', name: 'Herbal Alive Pain Relief Spray', category: 'Muscle & joint care', size: '150 mL', price: 180, image: asset('/assets/pain-spray-botanical.webp'), featured: true, description: 'A topical botanical spray with menthol and camphor. See the current product label for approved use and directions.', ingredients: ['Chrysanthemum oil', 'Geranium oil', 'Peppermint oil', 'Neem oil', 'Oregano oil', 'Lemongrass oil', 'Citronella oil', 'Cedarwood oil', 'Cinnamon oil', 'Clove oil', 'Garlic extract', 'Processed kelp', 'Coconut oil', 'Menthol', 'Camphor'] },
+  { slug: 'pain-relief-rub', name: 'Herbal Alive Pain Relief Rub', category: 'Muscle & joint care', size: '100 g', price: 280, image: asset('/assets/pain-rub-botanical.webp'), description: 'A topical rub blending botanical oils with menthol and camphor for massage over tired muscles and stiff joints.', ingredients: ['Chrysanthemum oil', 'Geranium oil', 'Peppermint oil', 'Neem oil', 'Oregano oil', 'Lemongrass oil', 'Citronella oil', 'Cedarwood oil', 'Cinnamon oil', 'Clove oil', 'Garlic extract', 'Processed kelp', 'Coconut oil', 'Menthol', 'Camphor'] },
 ]
 
 export function useCatalogProducts() {
@@ -38,7 +40,7 @@ export function useCatalogProducts() {
         const image = [...images].sort((a,b)=>a.display_order-b.display_order)[0]
         const imgUrl = image && client.storage.from('product-images').getPublicUrl(image.storage_path).data.publicUrl
         const details = (row.details as { ingredients?: string[]; image_path?: string } | null) ?? {}
-        return { slug: row.slug, name: row.name, category: category?.name ?? 'Products', size: row.size ?? 'Size to be confirmed', price: (row.price_cents ?? 0) / 100, description: row.description, image: imgUrl || (typeof details.image_path === 'string' ? details.image_path : '/assets/product-placeholder.svg'), ingredients: details.ingredients ?? [], featured: row.is_featured, available: row.is_available } as Product
+        return { slug: row.slug, name: row.name, category: category?.name ?? 'Products', size: row.size ?? 'Size to be confirmed', price: (row.price_cents ?? 0) / 100, description: row.description, image: imgUrl || asset(typeof details.image_path === 'string' ? details.image_path : '/assets/product-placeholder.svg'), ingredients: details.ingredients ?? [], featured: row.is_featured, available: row.is_available } as Product
       })
       setItems(loaded)
     })
@@ -78,6 +80,6 @@ const ingredientDirectory = [
 ] as const
 
 export const ingredients = ingredientDirectory.map(([name,slug,category,image]) => ({
-  name, slug, category, image: `/assets/ingredients/${image}`,
+  name, slug, category, image: asset(`/assets/ingredients/${image}`),
   products: products.filter(product => product.ingredients.some(item => item.toLowerCase().startsWith(name.toLowerCase()))).map(product => product.name),
 }))
