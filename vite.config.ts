@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/AlphaHerbal/',
+  // The site is served from its custom domain root, not a repository subpath.
+  base: '/',
 })
